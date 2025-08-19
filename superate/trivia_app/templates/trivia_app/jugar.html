@@ -1,0 +1,18 @@
+{% extends 'trivia_app/base.html' %}  {% block content %}
+    <h2>{{ pregunta.texto }}</h2>
+
+    <form action="{% url 'resultado' pregunta.id %}" method="post">
+        {% csrf_token %}
+       
+        <ul>
+            {% for opcion in pregunta.opciones.all %}
+            <li>
+                <input type="radio" name="opcion" id="opcion{{ opcion.id }}" value="{{ opcion.id }}" required>
+                <label for="opcion{{ opcion.id }}">{{ opcion.texto }}</label>
+            </li>
+            {% endfor %}
+        </ul>
+       
+        <button type="submit" class="btn">Enviar Respuesta</button>
+    </form>
+{% endblock %}

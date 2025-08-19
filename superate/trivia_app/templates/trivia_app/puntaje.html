@@ -1,0 +1,29 @@
+{% extends 'trivia_app/base.html' %}
+
+{% block content %}
+    <h1>Tabla de Líderes</h1>
+   
+    <table>
+        <thead>
+            <tr>
+                <th>Posición</th>
+                <th>Usuario</th>
+                <th>Puntaje</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in puntajes %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ p.usuario.username }}</td>
+                <td>{{ p.puntaje }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Aún no hay puntajes. ¡Sé el primero en jugar!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

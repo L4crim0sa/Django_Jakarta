@@ -1,0 +1,9 @@
+{% extends 'trivia_app/base.html' %}
+
+{% block content %}
+    <h1>¡Bienvenido al Juego de Trivia!</h1>
+    <p>Hola, <strong>{{ user.username }}</strong>. ¿Estás listo para poner a prueba tus conocimientos?</p>
+    <p>Acumula puntos por cada respuesta correcta y escala hasta la cima de la tabla de líderes.</p>
+   
+    <a href="{% url 'jugar' %}" class="btn">Empezar a Jugar</a>
+{% endblock %}

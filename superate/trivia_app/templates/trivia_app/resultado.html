@@ -1,0 +1,10 @@
+{% extends 'trivia_app/base.html' %}
+
+{% block content %}
+    <h1>{{ mensaje }}</h1>
+   
+    <p>¡Sigamos jugando!</p>
+   
+    <a href="{% url 'jugar' %}" class="btn">Siguiente Pregunta</a>
+    <a href="{% url 'puntajes' %}" class="btn" style="background-color: #6c757d;">Ver Tabla de Puntajes</a>
+{% endblock %}

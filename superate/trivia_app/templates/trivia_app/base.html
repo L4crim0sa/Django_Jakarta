@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Trivia</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f7f9; color: #333; margin: 0; padding: 0; }
+        .navbar { background-color: #fff; padding: 1rem 2rem; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: #333; text-decoration: none; font-weight: 500; margin: 0 1rem; }
+        .navbar .logo { font-size: 1.5rem; font-weight: bold; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 2rem; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1, h2 { color: #0056b3; }
+        .btn { display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; text-align: center; margin-top: 1rem; }
+        .btn:hover { background-color: #0056b3; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f8f9fa; border: 1px solid #ddd; margin: 0.5rem 0; padding: 1rem; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'inicio' %}" class="logo">Trivia Django</a>
+        <div>
+            <a href="{% url 'jugar' %}">Jugar</a>
+            <a href="{% url 'puntajes' %}">Puntajes</a>
+            {% if user.is_authenticated %}
+                <span>Hola, {{ user.username }}</span>
+                {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>
+
